@@ -29,5 +29,39 @@ def computer_guess(x):
 
     print(f'Yay! The computer guessed your number, {guess}, correctly!')
 
+# my solution
 
-guess(10)
+def guess_number():
+    print("Welcome to the Guess the Number Game!")
+    game_rules = "in this game you have to choose a number between two numbers and the computer will try to guess it."
+    print(game_rules)
+
+    lower_bound = int(input("Enter the first number: ")) # get lower bound
+    upper_bound = int(input("Enter the second number: ")) # get upper bound
+    print(f"Please think of a number between {lower_bound} and {upper_bound}.")
+    guess =  ((upper_bound - lower_bound)// 2) + lower_bound
+    attempts = 0
+    while True:
+        # Make a guess
+        print(f"Is {guess} your number?")
+        feedback = input("Enter 'h' for too high, 'l' for too low, or 'c' for correct: ").lower()
+
+        # Provide feedback
+        if feedback == 'h': # If the guess is too high
+            attempts += 1
+            upper_bound = guess
+            guess = ((upper_bound - lower_bound) // 2) + lower_bound
+
+        elif feedback == 'l':   # If the guess is too low
+            attempts += 1 
+            lower_bound = guess
+            guess = ((upper_bound - lower_bound) // 2) + lower_bound
+
+        elif feedback == 'c':   # If the guess is correct
+            print(f"Yay! The computer guessed your number, {guess}, correctly after {attempts} attempts!")
+            break
+        
+
+
+computer_guess(1000) #number is 528 (1, 1000)=> first run succses after 7 tries and the second run after 12 tries.
+guess_number() # number is 528 (1, 1000) => allways success after 9 tries.
